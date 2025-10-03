@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doğum Günü Sürprizi</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      overflow: hidden;
+    }
+
+    /* Giriş ekranı */
+    #loginPage {
+      background: linear-gradient(135deg, #ff9ecb, #ffc6e5);
+      color: #fff;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    #loginPage h1 {
+      font-size: 1.8em;
+      margin-bottom: 20px;
+      color: #fff;
+    }
+
+    #hint {
+      font-size: 0.9em;
+      margin-top: 10px;
+      color: #fff5f8;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 1em;
+      border-radius: 10px;
+      border: none;
+      margin-bottom: 10px;
+      width: 100%;
+      max-width: 250px;
+      text-align: center;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 1em;
+      border: none;
+      border-radius: 10px;
+      background: #ff66b2;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff3385;
+      transform: scale(1.05);
+    }
+
+    /* Doğum günü sayfası */
+    #birthdayPage {
+      display: none;
+      background: linear-gradient(135deg, #ffcce5, #ff99cc);
+      height: 100%;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      color: #fff;
+    }
+
+    #birthdayPage h1 {
+      position: relative;
+      top: 20%;
+      font-size: 2.5em;
+      text-shadow: 2px 2px 5px rgba(255, 0, 128, 0.5);
+      z-index: 2;
+    }
+
+    /* Doğum günü notları */
+    .note {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.7);
+      color: #ff3399;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 1em;
+      animation: float 8s linear infinite;
+      white-space: nowrap;
+    }
+
+    @keyframes float {
+      from { transform: translateX(120vw) translateY(0); opacity: 1; }
+      to   { transform: translateX(-120vw) translateY(-100vh); opacity: 0; }
+    }
+
+    @media(max-width:768px){
+      #birthdayPage h1 { font-size: 2em; }
+      .note { font-size: 0.9em; padding: 6px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Giriş -->
+  <div id="loginPage">
+    <h1>Lütfen şifreyi giriniz</h1>
+    <input type="password" id="password" placeholder="Şifreyi gir">
+    <button onclick="checkPassword()">Giriş</button>
+    <p id="hint">İpucu: Dünyanın en tatlı, düşünceli, güvenilir, eğlenceli arkadaşı kimmiş 💖</p>
+  </div>
+
+  <!-- Doğum günü sayfası -->
+  <div id="birthdayPage">
+    <h1>İyi ki doğdun Egeciiiiik 💖</h1>
+  </div>
+
+  <!-- Konfeti için kütüphane -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <script>
+    function checkPassword() {
+      const pw = document.getElementById("password").value.toLowerCase();
+      if (pw === "beyza") {
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("birthdayPage").style.display = "block";
+
+        // Konfeti patlaması
+        for (let i = 0; i < 5; i++) {
+          setTimeout(() => {
+            confetti({
+              particleCount: 100,
+              spread: 70,
+              origin: { y: 0.6 }
+            });
+          }, i * 500);
+        }
+
+        // Notları ekle
+        const notes = [
+          "best nıggam",
+          "SYBAUUUUU",
+          "EGE BUYUDUN DIYE ADAMMI OLDUN",
+          "bıktım senden tm?",
+          "adamsın cnm bnm",
+          "MESAJLAR COK HIZLI DIMI",
+          "DM DE BAJMIYON OC",
+          "HEELELELLEL",
+          "ege... cnm sırıgım",
+          "dogumgununkurlu olsun"
+        ];
+
+        const container = document.getElementById("birthdayPage");
+
+        notes.forEach((text, i) => {
+          setTimeout(() => {
+            let note = document.createElement("div");
+            note.className = "note";
+            note.innerText = text;
+
+            // Rastgele konum
+            note.style.top = Math.random() * 80 + "%";
+            note.style.left = Math.random() > 0.5 ? "-150px" : "110%";
+
+            container.appendChild(note);
+
+            // Belirli süre sonra sil
+            setTimeout(() => {
+              note.remove();
+            }, 8000);
+          }, i * 1500);
+        });
+      } else {
+        alert("Yanlış şifre 💔");
+      }
+    }
+  </script>
+</body>
+</html>
